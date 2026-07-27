@@ -16,7 +16,7 @@ namespace Test_Auto_Proj.StepDefinitions
         {
             var driver = DriverManager.Instance.GetDriver();
             driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-            LoggerHelper.Info("SauceDemo ana sayfasına gidildi.");
+            LoggerHelper.Info("SauceDemo mainpage opened.");
         }
 
         [When(@"I login with username ""(.*)"" and password ""(.*)""")]
@@ -29,7 +29,7 @@ namespace Test_Auto_Proj.StepDefinitions
         public void ThenIShouldBeRedirectedToTheInventoryPage()
         {
             DriverManager.Instance.GetDriver().Url.Should().Contain("inventory.html");
-            LoggerHelper.Info("Envanter sayfasına başarıyla yönlendirildi.");
+            LoggerHelper.Info("Inventory page opened successfully.");
         }
 
         [Then(@"I should see an error message containing ""(.*)""")]
@@ -37,7 +37,7 @@ namespace Test_Auto_Proj.StepDefinitions
         {
             var errorText = _loginPage.GetErrorMessage();
             errorText.Should().Contain(expectedText);
-            LoggerHelper.Info($"Hata mesajı doğrulandı: {errorText}");
+            LoggerHelper.Info($"Error message verified: {errorText}");
         }
     }
 }

@@ -10,13 +10,13 @@ namespace Test_Auto_Proj.Hooks
         [BeforeScenario]
         public void BeforeScenario()
         {
-            LoggerHelper.Info("--- Test Senaryosu Başlıyor ---");
+            LoggerHelper.Info("---Test Scenario Started---");
         }
 
         [AfterScenario]
         public void AfterScenario()
         {
-            LoggerHelper.Info("--- Test Senaryosu Tamamlandı. Driver Kapatılıyor ---");
+            LoggerHelper.Info("--- Test Scenario Completed. Closing Driver ---");
             DriverManager.Instance.QuitDriver();
         }
     }

@@ -13,11 +13,11 @@ namespace Test_Auto_Proj.Pages
 
         public void Login(string username, string password)
         {
-            LoggerHelper.Info($"Kullanıcı adı giriliyor: {username}");
+            LoggerHelper.Info($"Username entered: {username}");
             SendText(_usernameInput, username);
             SendText(_passwordInput, password);
             ClickElement(_loginButton);
-            LoggerHelper.Info("Login butonuna tıklandı.");
+            LoggerHelper.Info("Login button clicked.");
         }
 
         public string GetErrorMessage()
